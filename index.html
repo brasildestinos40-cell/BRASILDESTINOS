@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brasil Destinos | Sua Viagem Começa Aqui</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --azul: #0a3d62; --verde: #27ae60; --amarelo: #f1c40f; }
+        body { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; background-color: #f8fafc; }
+        h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+        .bg-azul { background-color: var(--azul); }
+        .text-verde { color: var(--verde); }
+        .btn-amarelo { background-color: var(--amarelo); color: #0a3d62; transition: 0.3s; }
+        .btn-amarelo:hover { background-color: #d4ac0d; transform: scale(1.05); }
+        .card-shadow { box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+        .notification { position: fixed; bottom: 20px; left: 20px; background: white; padding: 12px 20px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: none; z-index: 99; border-left: 5px solid var(--verde); animation: slideIn 0.5s ease-out; }
+        @keyframes slideIn { from { transform: translateX(-100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        .pulse { animation: pulse-animation 2s infinite; }
+        @keyframes pulse-animation { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="realTimePop" class="notification items-center gap-3">
+        <div class="text-2xl">✅</div>
+        <div>
+            <p class="text-xs font-bold text-gray-800" id="popText">Maria de SP acabou de reservar!</p>
+            <p class="text-[10px] text-gray-500 italic">há 2 minutos</p>
+        </div>
+    </div>
+
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="text-xl md:text-2xl font-bold text-[#0a3d62] flex items-center gap-2 uppercase tracking-tighter">
+                <span class="text-2xl">🌎</span> BRASIL DESTINOS
+            </div>
+            <nav class="hidden lg:flex gap-8 font-semibold text-xs uppercase text-gray-500 tracking-widest">
+                <a href="#destinos" class="hover:text-[#27ae60] transition">Destinos</a>
+                <a href="#pacotes" class="hover:text-[#27ae60] transition text-red-600 font-bold">🔥 Promoções</a>
+                <a href="#rodoviario" class="hover:text-[#27ae60] transition">Passagens</a>
+                <a href="#depoimentos" class="hover:text-[#27ae60] transition">Depoimentos</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <span class="hidden md:block text-[10px] font-bold text-gray-400">SUPORTE 24H</span>
+                <a href="https://wa.me/SEUNUMERO" class="bg-green-500 text-white p-2 rounded-full px-4 text-xs font-bold">WhatsApp</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative h-[80vh] flex items-center justify-center text-center text-white">
+        <img src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=80&w=2000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover brightness-50" alt="Casal Viajando">
+        <div class="relative z-10 px-4 max-w-4xl">
+            <h1 class="text-4xl md:text-7xl font-bold mb-6 leading-tight drop-shadow-2xl">Viaje pelo Brasil com preços imperdíveis 🌴✈️</h1>
+            <p class="text-lg md:text-2xl mb-8 font-light drop-shadow-md italic">Pacotes completos com até <span class="text-[#f1c40f] font-bold">60% OFF</span>. Sua felicidade não pode esperar!</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#pacotes" class="btn-amarelo pulse px-10 py-5 rounded-full font-bold text-lg uppercase tracking-widest inline-block shadow-xl">👉 VER PROMOÇÕES</a>
+                <div class="flex items-center justify-center gap-2 text-sm font-bold bg-black/40 px-6 py-2 rounded-full">
+                    <span>⏳ Expira em:</span>
+                    <span id="timer" class="text-[#f1c40f]">14:59</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="destinos" class="container mx-auto py-20 px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-[#0a3d62] mb-4">Escolha sua Próxima Aventura</h2>
+            <div class="w-20 h-1 bg-[#f1c40f] mx-auto"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="rounded-3xl overflow-hidden h-[450px] relative group card-shadow">
+                <img src="https://images.unsplash.com/photo-1516306580123-e6e52b1b7b5f?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0a3d62] via-transparent to-transparent p-8 flex flex-col justify-end text-white">
+                    <h3 class="text-2xl font-bold">Rio de Janeiro</h3>
+                    <p class="text-sm opacity-80 mb-2">Casal no Cristo Redentor</p>
+                    <span class="text-xs font-bold text-[#f1c40f]">A partir de R$ 799,90</span>
+                </div>
+            </div>
+            <div class="rounded-3xl overflow-hidden h-[450px] relative group card-shadow">
+                <img src="https://images.unsplash.com/photo-1599408162449-620863bb53e3?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0a3d62] via-transparent to-transparent p-8 flex flex-col justify-end text-white">
+                    <h3 class="text-2xl font-bold">Salvador</h3>
+                    <p class="text-sm opacity-80 mb-2">História e Axé no Pelourinho</p>
+                    <span class="text-xs font-bold text-[#f1c40f]">Cultura e História</span>
+                </div>
+            </div>
+            <div class="rounded-3xl overflow-hidden h-[450px] relative group card-shadow">
+                <img src="https://images.unsplash.com/photo-1606822472483-cc467e9f365d?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0a3d62] via-transparent to-transparent p-8 flex flex-col justify-end text-white">
+                    <h3 class="text-2xl font-bold">Gramado</h3>
+                    <p class="text-sm opacity-80 mb-2">O destino mais romântico</p>
+                    <span class="text-xs font-bold text-[#f1c40f]">Vinhos e Chocolate</span>
+                </div>
+            </div>
+            <div class="rounded-3xl overflow-hidden h-[450px] relative group card-shadow">
+                <img src="https://images.unsplash.com/photo-1590234551375-399042a59a72?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0a3d62] via-transparent to-transparent p-8 flex flex-col justify-end text-white">
+                    <h3 class="text-2xl font-bold">Fortaleza</h3>
+                    <p class="text-sm opacity-80 mb-2">Sol, Mar e Dunas incríveis</p>
+                    <span class="text-xs font-bold text-[#f1c40f]">Aventura e Lazer</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pacotes" class="bg-[#0a3d62] py-24 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-5xl font-bold text-center text-white mb-4 italic">Ofertas que não voltam mais! 🔥</h2>
+            <p class="text-center text-[#f1c40f] font-bold mb-16 tracking-widest uppercase">Últimas 3 vagas com desconto de 60%</p>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <div class="bg-white rounded-[40px] overflow-hidden card-shadow flex flex-col border-4 border-white hover:border-[#f1c40f] transition duration-500">
+                    <div class="h-72 relative">
+                        <img src="https://images.unsplash.com/photo-1534067783941-51c9c23ecefd?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover">
+                        <div class="absolute top-6 left-6 bg-red-600 text-white px-4 py-1 rounded-full text-xs font-bold">OFERTA LIMITADA</div>
+                    </div>
+                    <div class="p-10 flex-1 flex flex-col">
+                        <h3 class="text-3xl font-bold text-[#0a3d62] mb-4">Pacote Casal Premium 💑</h3>
+                        <p class="text-gray-500 mb-6 font-bold">Rio de Janeiro | 5 dias / 4 noites</p>
+                        <ul class="space-y-3 mb-10 text-gray-600 text-sm">
+                            <li class="flex items-center gap-3">✅ <strong>Hospedagem VIP:</strong> Hotel a 200m da praia</li>
+                            <li class="flex items-center gap-3">✅ Café da manhã completo incluso</li>
+                            <li class="flex items-center gap-3">✅ Passagem ida e volta para 2 pessoas</li>
+                            <li class="flex items-center gap-3">✅ Transfer aeroporto/hotel e Suporte 24h</li>
+                        </ul>
+                        <div class="mt-auto border-t pt-6">
+                            <span class="text-gray-400 line-through text-lg italic">De: R$ 2.499,90</span>
+                            <div class="flex items-baseline gap-2 mb-8">
+                                <span class="text-5xl font-bold text-[#27ae60]">R$ 1.499,90</span>
+                                <span class="text-gray-500 font-bold">/casal</span>
+                            </div>
+                            <button onclick="openPreReserve('https://mpago.li/1z2cfvj', 'Casal Rio Premium')" class="btn-amarelo w-full py-5 rounded-2xl font-bold text-xl uppercase tracking-tighter shadow-2xl pulse">👉 RESERVAR AGORA</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[40px] overflow-hidden card-shadow flex flex-col border-4 border-white hover:border-[#f1c40f] transition duration-500">
+                    <div class="h-72 relative">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-10 flex-1 flex flex-col">
+                        <h3 class="text-3xl font-bold text-[#0a3d62] mb-4">Pacote Individual 👤</h3>
+                        <p class="text-gray-500 mb-6 font-bold">Rio de Janeiro | 5 dias / 4 noites</p>
+                        <ul class="space-y-3 mb-10 text-gray-600 text-sm">
+                            <li class="flex items-center gap-3">✅ Hotel 3 estrelas com Wi-Fi</li>
+                            <li class="flex items-center gap-3">✅ Café da manhã e localização central</li>
+                            <li class="flex items-center gap-3">✅ Passagem ida e volta (1 pessoa)</li>
+                            <li class="flex items-center gap-3">✅ Guia de roteiro incluso</li>
+                        </ul>
+                        <div class="mt-auto border-t pt-6">
+                            <span class="text-gray-400 line-through text-lg italic">De: R$ 1.299,90</span>
+                            <div class="flex items-baseline gap-2 mb-8">
+                                <span class="text-5xl font-bold text-[#27ae60]">R$ 799,90</span>
+                                <span class="text-gray-500 font-bold">/pessoa</span>
+                            </div>
+                            <button onclick="openPreReserve('https://mpago.li/2K7rvgV', 'Individual Rio Premium')" class="btn-amarelo w-full py-5 rounded-2xl font-bold text-xl uppercase tracking-tighter shadow-2xl">👉 RESERVAR AGORA</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="depoimentos" class="container mx-auto py-24 px-4 text-center">
+        <h2 class="text-3xl font-bold text-[#0a3d62] mb-16 italic">O que nossos viajantes dizem ⭐⭐⭐⭐⭐</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-3xl card-shadow">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-16 h-16 rounded-full mx-auto mb-4 border-2 border-[#27ae60]">
+                <p class="text-gray-600 italic mb-4">“Viagem incrível! O hotel em Copacabana era perfeito, pertinho de tudo. Recomendo!”</p>
+                <h4 class="font-bold text-[#0a3d62]">Amanda Souza</h4>
+            </div>
+            <div class="bg-white p-8 rounded-3xl card-shadow">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-16 h-16 rounded-full mx-auto mb-4 border-2 border-[#27ae60]">
+                <p class="text-gray-600 italic mb-4">“Tudo organizado, suporte excelente do início ao fim! Não tive nenhuma dor de cabeça.”</p>
+                <h4 class="font-bold text-[#0a3d62]">Ricardo Mendes</h4>
+            </div>
+            <div class="bg-white p-8 rounded-3xl card-shadow">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-16 h-16 rounded-full mx-auto mb-4 border-2 border-[#27ae60]">
+                <p class="text-gray-600 italic mb-4">“Melhor experiência que já tivemos em casal. Os passeios foram sensacionais!”</p>
+                <h4 class="font-bold text-[#0a3d62]">Bruna Oliveira</h4>
+            </div>
+        </div>
+    </section>
+
+    <section id="rodoviario" class="bg-gray-200 py-20 px-4">
+        <div class="container mx-auto max-w-5xl bg-white rounded-3xl p-10 card-shadow">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+                <h3 class="text-2xl font-bold text-[#0a3d62]">Busque sua Passagem Rodoviária 🚌</h3>
+                <div class="flex gap-4 opacity-50 grayscale hover:grayscale-0 transition">
+                    <img src="https://upload.wikimedia.org/wikipedia/pt/4/43/Gontijo_Logo.png" class="h-6">
+                    <img src="https://viacaocometa.com.br/arquivos/logo-cometa.png" class="h-6">
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <input type="text" placeholder="Saindo de..." class="p-4 bg-gray-50 border rounded-xl outline-none focus:ring-2 focus:ring-[#27ae60]">
+                <input type="text" placeholder="Indo para..." class="p-4 bg-gray-50 border rounded-xl outline-none focus:ring-2 focus:ring-[#27ae60]">
+                <input type="date" class="p-4 bg-gray-50 border rounded-xl outline-none text-gray-500">
+                <button class="bg-[#0a3d62] text-white font-bold rounded-xl py-4 hover:bg-black transition uppercase text-sm tracking-widest">Buscar</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="py-10 text-center opacity-60">
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Ambiente 100% Protegido e Seguro</p>
+        <div class="flex justify-center gap-6">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Pix_logo.svg" class="h-6">
+            <img src="https://logodownload.org/wp-content/uploads/2021/03/mercadopago-logo-0.png" class="h-6">
+        </div>
+    </div>
+
+    <footer class="bg-[#0a3d62] text-white py-16 px-4">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4 uppercase tracking-tighter">Brasil Destinos</h2>
+            <p class="text-gray-400 mb-10 italic">"Realize sua viagem dos sonhos com segurança e os melhores preços ✈️"</p>
+            <div class="flex justify-center gap-6 text-xs text-gray-500 mb-10 uppercase font-bold">
+                <a href="#">Termos de Uso</a>
+                <a href="#">Política de Privacidade</a>
+            </div>
+            <p class="text-[10px] text-gray-600">© 2026 BRASIL DESTINOS - CNPJ 00.000.000/0001-00 - TODOS OS DIREITOS RESERVADOS</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/SEUNUMERO" class="fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition z-50 text-3xl">
+        💬
+    </a>
+
+    <div id="reserveModal" class="modal">
+        <div class="bg-white rounded-[30px] w-full max-w-md p-8 relative overflow-hidden">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-2xl text-gray-400">&times;</button>
+            <div class="text-center mb-8">
+                <span class="text-5xl">🎁</span>
+                <h3 class="text-2xl font-bold text-[#0a3d62] mt-4">Quase lá!</h3>
+                <p class="text-gray-500 text-sm">Preencha os dados abaixo para garantir o valor promocional antes do pagamento.</p>
+            </div>
+            <form id="leadForm" class="space-y-4">
+                <input type="text" id="leadName" placeholder="Nome Completo" required class="w-full p-4 bg-gray-50 border rounded-2xl outline-none focus:ring-2 focus:ring-[#27ae60]">
+                <input type="email" id="leadEmail" placeholder="Seu melhor e-mail" required class="w-full p-4 bg-gray-50 border rounded-2xl outline-none focus:ring-2 focus:ring-[#27ae60]">
+                <input type="tel" id="leadPhone" placeholder="Seu WhatsApp" required class="w-full p-4 bg-gray-50 border rounded-2xl outline-none focus:ring-2 focus:ring-[#27ae60]">
+                <button type="submit" class="bg-[#27ae60] text-white w-full py-5 rounded-2xl font-bold text-lg uppercase shadow-lg hover:bg-green-700 transition">👉 CONTINUAR PARA PAGAMENTO</button>
+            </form>
+            <p class="text-center text-[10px] text-gray-400 mt-6">Ao clicar, você concorda com nossos termos e política de privacidade.</p>
+        </div>
+    </div>
+
+    <script>
+        // --- LOGICA DO CRONÔMETRO ---
+        let timeInSeconds = 15 * 60;
+        const timerElement = document.getElementById('timer');
+        function updateTimer() {
+            const min = Math.floor(timeInSeconds / 60);
+            const sec = timeInSeconds % 60;
+            timerElement.textContent = `${min}:${sec < 10 ? '0' : ''}${sec}`;
+            if (timeInSeconds > 0) timeInSeconds--;
+        }
+        setInterval(updateTimer, 1000);
+
+        // --- LOGICA DO MODAL E REDIRECIONAMENTO ---
+        let currentLink = "";
+        let currentPackage = "";
+        function openPreReserve(link, packageName) {
+            currentLink = link;
+            currentPackage = packageName;
+            document.getElementById('reserveModal').style.display = 'flex';
+        }
+        function closeModal() { document.getElementById('reserveModal').style.display = 'none'; }
+
+        document.getElementById('leadForm').onsubmit = function(e) {
+            e.preventDefault();
+            // Aqui você poderia enviar os dados (Nome, Email, Whats) para seu e-mail ou Planilha Google
+            const nome = document.getElementById('leadName').value;
+            console.log("Lead capturado:", nome, currentPackage);
+            
+            // Redireciona para o Mercado Pago
+            window.location.href = currentLink;
+        };
+
+        // --- NOTIFICAÇÕES EM TEMPO REAL (SOCIAL PROOF) ---
+        const salesNotifications = [
+            "Maria de SP acabou de reservar Salvador!",
+            "João de MG comprou pacote para Gramado!",
+            "Ana do RJ reservou Rio Premium!",
+            "Lucas de SC garantiu Fortaleza!",
+            "Clara da BA comprou pacote Casal!"
+        ];
+        const pop = document.getElementById('realTimePop');
+        const popText = document.getElementById('popText');
+
+        function showPop() {
+            const randomText = salesNotifications[Math.floor(Math.random() * salesNotifications.length)];
+            popText.innerText = randomText;
+            pop.style.display = 'flex';
+            setTimeout(() => { pop.style.display = 'none'; }, 6000);
+        }
+        setInterval(showPop, 15000); // Aparece a cada 15 segundos
+        setTimeout(showPop, 3000); // Primeiro pop após 3 segundos
+    </script>
+</body>
+</html>
